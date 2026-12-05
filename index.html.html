@@ -1,0 +1,771 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>맛있는 한국 음식</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #fffaf4;
+            color: #30251f;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: white;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #d94b35;
+        }
+
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: #333;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #d94b35;
+        }
+
+        .hero {
+            padding: 72px 8%;
+            background: #f8e7d8;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            align-items: center;
+            gap: 48px;
+            min-height: 470px;
+        }
+
+        .hero-text {
+            max-width: 620px;
+        }
+
+        .hero-gallery {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            grid-template-rows: 170px 170px;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .hero-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 22px;
+            box-shadow: 0 10px 28px rgba(48, 37, 31, 0.14);
+        }
+
+        .hero-gallery img:first-child {
+            grid-row: 1 / 3;
+        }
+
+        .hero h1 {
+            font-size: 45px;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #69594f;
+            margin-bottom: 25px;
+        }
+
+        .hero button {
+            padding: 14px 28px;
+            border: none;
+            border-radius: 25px;
+            background: #d94b35;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .container {
+            padding: 55px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #81766e;
+        }
+
+        .search-box {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            width: 320px;
+            max-width: 100%;
+            padding: 13px 18px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 15px;
+        }
+
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 35px;
+        }
+
+        .category-btn {
+            padding: 10px 22px;
+            border: 1px solid #e4d6ca;
+            border-radius: 25px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .category-btn.active,
+        .category-btn:hover {
+            background: #d94b35;
+            color: white;
+            border-color: #d94b35;
+        }
+
+        .food-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .food-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .food-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .food-image {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .food-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+
+        .food-card:hover .food-image img {
+            transform: scale(1.05);
+        }
+
+        .food-info {
+            padding: 20px;
+        }
+
+        .food-info h3 {
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
+
+        .food-info p {
+            color: #84776e;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .tag {
+            display: inline-block;
+            margin-top: 13px;
+            padding: 6px 12px;
+            background: #fff0e9;
+            color: #d94b35;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #30251f;
+            color: white;
+            margin-top: 30px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 10;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            width: 100%;
+            max-width: 550px;
+            max-height: 85vh;
+            overflow-y: auto;
+            border-radius: 18px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        .modal h2 {
+            color: #d94b35;
+            margin-bottom: 15px;
+        }
+
+        .modal h3 {
+            margin: 20px 0 10px;
+        }
+
+        .modal p {
+            line-height: 1.8;
+            color: #5f554f;
+        }
+
+        .recipe-meta {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 18px 0 22px;
+        }
+
+        .meta-item {
+            padding: 13px 10px;
+            text-align: center;
+            background: #fff4ed;
+            border: 1px solid #f2dfd2;
+            border-radius: 12px;
+        }
+
+        .meta-item span {
+            display: block;
+            color: #8a776b;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .meta-item strong {
+            color: #d94b35;
+            font-size: 15px;
+        }
+
+        .modal li {
+            margin: 9px 0 9px 20px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 800px) {
+            .food-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                padding-top: 55px;
+                padding-bottom: 55px;
+            }
+
+            .hero-gallery {
+                grid-template-rows: 150px 150px;
+            }
+
+            .hero h1 {
+                font-size: 35px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+            }
+
+            .food-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .hero-gallery {
+                grid-template-rows: 120px 120px;
+                gap: 9px;
+            }
+
+            .recipe-meta {
+                gap: 6px;
+            }
+
+            .meta-item {
+                padding: 10px 5px;
+            }
+
+            .meta-item strong {
+                font-size: 13px;
+            }
+
+            .container {
+                padding: 40px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">맛있는 한국 🍲</div>
+
+    <nav>
+        <a href="#home">홈</a>
+        <a href="#menu">음식 메뉴</a>
+        <a href="#about">소개</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-text">
+        <h1>한국의 맛을<br>집에서 즐겨보세요!</h1>
+
+        <p>
+            다양한 한국 음식의 레시피를 만나보세요.<br>
+            원하는 음식을 선택하면 필요한 재료와 만드는 방법을 확인할 수 있습니다.
+        </p>
+
+        <button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+            음식 보러 가기
+        </button>
+    </div>
+
+    <div class="hero-gallery" aria-label="한국 음식 대표 이미지">
+        <img src="https://itm-connect-live-v3.fsn1.your-objectstorage.com/645/Course/645-I-3820%7C1_original.png" alt="비빔밥">
+        <img src="https://www.unileverfoodsolutionsarabia.com/ar/chef-inspiration/world-cuisine/korean/seouls-gwangjang-market/jcr%3Acontent/parsys/content/columncontrol_copy/columnctrl_parsys_1/textimage/image.transform/jpeg-optimized/image.1571732643483.jpg" alt="떡볶이">
+        <img src="https://veeba.in/cdn/shop/articles/Kimbap.jpg?v=1759130906" alt="김밥">
+    </div>
+</section>
+
+<main class="container" id="menu">
+
+    <div class="section-title">
+        <h2>한국 음식 메뉴</h2>
+        <p>좋아하는 음식을 선택하고 레시피를 확인해 보세요.</p>
+    </div>
+
+    <div class="search-box">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="음식 이름을 검색하세요..."
+            oninput="searchFood()"
+        >
+    </div>
+
+    <div class="categories">
+        <button class="category-btn active" onclick="filterFood('all', this)">전체</button>
+        <button class="category-btn" onclick="filterFood('rice', this)">밥 요리</button>
+        <button class="category-btn" onclick="filterFood('noodle', this)">면 요리</button>
+        <button class="category-btn" onclick="filterFood('snack', this)">분식</button>
+        <button class="category-btn" onclick="filterFood('soup', this)">찌개 및 국</button>
+    </div>
+
+    <div class="food-grid" id="foodGrid">
+
+        <div class="food-card" data-category="rice" data-name="비빔밥" onclick="openRecipe(0)">
+            <div class="food-image">
+                <img
+                    src="https://itm-connect-live-v3.fsn1.your-objectstorage.com/645/Course/645-I-3820%7C1_original.png"
+                    alt="비빔밥"
+                >
+            </div>
+            <div class="food-info">
+                <h3>비빔밥</h3>
+                <p>다양한 채소와 고추장을 넣어 비벼 먹는 음식</p>
+                <span class="tag">밥 요리</span>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="snack" data-name="떡볶이" onclick="openRecipe(1)">
+            <div class="food-image">
+                <img
+                    src="https://www.unileverfoodsolutionsarabia.com/ar/chef-inspiration/world-cuisine/korean/seouls-gwangjang-market/jcr%3Acontent/parsys/content/columncontrol_copy/columnctrl_parsys_1/textimage/image.transform/jpeg-optimized/image.1571732643483.jpg"
+                    alt="떡볶이"
+                >
+            </div>
+            <div class="food-info">
+                <h3>떡볶이</h3>
+                <p>매콤달콤한 고추장 소스에 볶은 떡 요리</p>
+                <span class="tag">분식</span>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="rice" data-name="불고기" onclick="openRecipe(2)">
+            <div class="food-image">
+                <img
+                    src="https://static.wixstatic.com/media/612474_a2442e55c5fa4c7eafa3b3961a750a33~mv2.png/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/612474_a2442e55c5fa4c7eafa3b3961a750a33~mv2.png"
+                    alt="불고기"
+                >
+            </div>
+            <div class="food-info">
+                <h3>불고기</h3>
+                <p>달콤한 간장 양념에 재워 구운 소고기 요리</p>
+                <span class="tag">밥 요리</span>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="noodle" data-name="잡채" onclick="openRecipe(3)">
+            <div class="food-image">
+                <img
+                    src="https://nutriscan.app/calories-nutrition/images/japchae-8cc7d.webp"
+                    alt="잡채"
+                >
+            </div>
+            <div class="food-info">
+                <h3>잡채</h3>
+                <p>당면과 여러 가지 채소를 볶아 만든 음식</p>
+                <span class="tag">면 요리</span>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="rice" data-name="김밥" onclick="openRecipe(4)">
+            <div class="food-image">
+                <img
+                    src="https://veeba.in/cdn/shop/articles/Kimbap.jpg?v=1759130906"
+                    alt="김밥"
+                >
+            </div>
+            <div class="food-info">
+                <h3>김밥</h3>
+                <p>김에 밥과 다양한 재료를 넣어 말아 만든 음식</p>
+                <span class="tag">밥 요리</span>
+            </div>
+        </div>
+
+        <div class="food-card" data-category="soup" data-name="김치찌개" onclick="openRecipe(5)">
+            <div class="food-image">
+                <img
+                    src="https://bigasiasupermarket.com.au/cdn/shop/articles/20260601132300-kimchi-20pork-20tofu-20stew-20-kimchi-20jjigae.png?v=1780320905"
+                    alt="김치찌개"
+                >
+            </div>
+            <div class="food-info">
+                <h3>김치찌개</h3>
+                <p>김치와 두부, 돼지고기를 넣어 끓인 찌개</p>
+                <span class="tag">찌개 및 국</span>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<section class="container" id="about">
+    <div class="section-title">
+        <h2>한국 음식 이야기</h2>
+        <p>
+            한국 음식은 다양한 재료와 풍부한 맛이 특징입니다.
+            이 사이트에서 새로운 한국 요리를 배워보세요!
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>맛있는 한국 음식 🍚</p>
+    <p>한국의 맛을 집에서 즐겨보세요.</p>
+</footer>
+
+<div class="modal" id="recipeModal" onclick="closeOutside(event)">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal()">×</button>
+        <h2 id="recipeTitle"></h2>
+        <p id="recipeDescription"></p>
+
+        <div class="recipe-meta">
+            <div class="meta-item">
+                <span>⏱ 조리 시간</span>
+                <strong id="recipeTime"></strong>
+            </div>
+            <div class="meta-item">
+                <span>🍽 인분</span>
+                <strong id="recipeServings"></strong>
+            </div>
+            <div class="meta-item">
+                <span>⭐ 난이도</span>
+                <strong id="recipeDifficulty"></strong>
+            </div>
+        </div>
+
+        <h3>🥕 재료</h3>
+        <ul id="ingredientList"></ul>
+
+        <h3>👩‍🍳 만드는 방법</h3>
+        <ol id="stepList"></ol>
+    </div>
+</div>
+
+<script>
+    const recipes = [
+        {
+            name: "비빔밥",
+            description: "다양한 채소와 고추장을 넣어 비벼 먹는 한국의 대표 음식입니다.",
+            time: "20분",
+            servings: "1인분",
+            difficulty: "쉬움",
+            ingredients: [
+                "밥 1공기",
+                "당근 1/2개",
+                "애호박 1/2개",
+                "시금치 한 줌",
+                "계란 1개",
+                "고추장 1큰술",
+                "참기름 1큰술"
+            ],
+            steps: [
+                "당근과 애호박을 얇게 썰어 볶습니다.",
+                "시금치는 살짝 데쳐서 준비합니다.",
+                "그릇에 밥을 담고 준비한 채소를 올립니다.",
+                "계란 프라이를 올립니다.",
+                "고추장과 참기름을 넣고 잘 비벼 먹습니다."
+            ]
+        },
+        {
+            name: "떡볶이",
+            description: "매콤달콤한 양념으로 만든 한국의 인기 길거리 음식입니다.",
+            time: "25분",
+            servings: "2인분",
+            difficulty: "쉬움",
+            ingredients: [
+                "떡볶이 떡 300g",
+                "어묵 2장",
+                "대파 1/2개",
+                "고추장 2큰술",
+                "고춧가루 1큰술",
+                "설탕 1큰술",
+                "물 400ml"
+            ],
+            steps: [
+                "떡을 물에 잠시 담가 둡니다.",
+                "냄비에 물과 고추장, 고춧가루, 설탕을 넣습니다.",
+                "양념이 끓으면 떡과 어묵을 넣습니다.",
+                "중불에서 양념이 걸쭉해질 때까지 끓입니다.",
+                "대파를 넣고 조금 더 끓이면 완성입니다."
+            ]
+        },
+        {
+            name: "불고기",
+            description: "달콤하고 짭짤한 간장 양념에 재워 만든 소고기 요리입니다.",
+            time: "35분",
+            servings: "2인분",
+            difficulty: "보통",
+            ingredients: [
+                "소고기 300g",
+                "양파 1/2개",
+                "당근 1/3개",
+                "간장 3큰술",
+                "설탕 1큰술",
+                "다진 마늘 1큰술",
+                "참기름 1큰술"
+            ],
+            steps: [
+                "소고기를 먹기 좋은 크기로 썹니다.",
+                "간장, 설탕, 마늘, 참기름을 섞어 양념을 만듭니다.",
+                "고기를 양념에 넣고 20분 정도 재웁니다.",
+                "양파와 당근을 썰어 준비합니다.",
+                "팬에 고기와 채소를 넣고 익을 때까지 볶습니다."
+            ]
+        },
+        {
+            name: "잡채",
+            description: "당면과 여러 가지 채소를 함께 볶아 만든 음식입니다.",
+            time: "40분",
+            servings: "2인분",
+            difficulty: "보통",
+            ingredients: [
+                "당면 150g",
+                "시금치 한 줌",
+                "당근 1/2개",
+                "양파 1/2개",
+                "간장 3큰술",
+                "설탕 1큰술",
+                "참기름 1큰술"
+            ],
+            steps: [
+                "당면을 물에 불린 후 삶습니다.",
+                "당근과 양파를 얇게 썰어 볶습니다.",
+                "시금치를 데쳐서 준비합니다.",
+                "당면에 간장과 설탕을 넣고 볶습니다.",
+                "채소를 넣고 참기름과 함께 잘 섞습니다."
+            ]
+        },
+        {
+            name: "김밥",
+            description: "김 위에 밥과 여러 가지 재료를 올려 말아 만든 음식입니다.",
+            time: "30분",
+            servings: "2인분",
+            difficulty: "보통",
+            ingredients: [
+                "김밥용 김 2장",
+                "밥 2공기",
+                "단무지",
+                "당근 1개",
+                "계란 2개",
+                "시금치 한 줌",
+                "참기름과 소금"
+            ],
+            steps: [
+                "밥에 참기름과 소금을 넣고 섞습니다.",
+                "당근은 볶고 계란은 지단으로 만듭니다.",
+                "김 위에 밥을 얇게 펴서 올립니다.",
+                "준비한 재료를 가운데에 놓습니다.",
+                "김을 단단하게 말고 먹기 좋은 크기로 자릅니다."
+            ]
+        },
+        {
+            name: "김치찌개",
+            description: "잘 익은 김치와 두부, 돼지고기를 넣어 끓인 찌개입니다.",
+            time: "35분",
+            servings: "2인분",
+            difficulty: "쉬움",
+            ingredients: [
+                "김치 200g",
+                "돼지고기 150g",
+                "두부 1/2모",
+                "대파 1/2개",
+                "물 500ml",
+                "고춧가루 1큰술",
+                "다진 마늘 1큰술"
+            ],
+            steps: [
+                "김치와 돼지고기를 먹기 좋은 크기로 자릅니다.",
+                "냄비에 돼지고기와 김치를 넣고 볶습니다.",
+                "물을 넣고 끓입니다.",
+                "고춧가루와 다진 마늘을 넣습니다.",
+                "두부와 대파를 넣고 조금 더 끓이면 완성입니다."
+            ]
+        }
+    ];
+
+    function openRecipe(index) {
+        const recipe = recipes[index];
+
+        document.getElementById("recipeTitle").textContent = recipe.name;
+        document.getElementById("recipeDescription").textContent = recipe.description;
+        document.getElementById("recipeTime").textContent = recipe.time;
+        document.getElementById("recipeServings").textContent = recipe.servings;
+        document.getElementById("recipeDifficulty").textContent = recipe.difficulty;
+
+        const ingredientList = document.getElementById("ingredientList");
+        ingredientList.innerHTML = "";
+
+        recipe.ingredients.forEach(function(item) {
+            const li = document.createElement("li");
+            li.textContent = item;
+            ingredientList.appendChild(li);
+        });
+
+        const stepList = document.getElementById("stepList");
+        stepList.innerHTML = "";
+
+        recipe.steps.forEach(function(step) {
+            const li = document.createElement("li");
+            li.textContent = step;
+            stepList.appendChild(li);
+        });
+
+        document.getElementById("recipeModal").style.display = "flex";
+    }
+
+    function closeModal() {
+        document.getElementById("recipeModal").style.display = "none";
+    }
+
+    function closeOutside(event) {
+        if (event.target.id === "recipeModal") {
+            closeModal();
+        }
+    }
+
+    function filterFood(category, button) {
+        const cards = document.querySelectorAll(".food-card");
+
+        cards.forEach(function(card) {
+            if (category === "all" || card.dataset.category === category) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+
+        document.querySelectorAll(".category-btn").forEach(function(btn) {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+    }
+
+    function searchFood() {
+        const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+        const cards = document.querySelectorAll(".food-card");
+
+        cards.forEach(function(card) {
+            const name = card.dataset.name.toLowerCase();
+
+            card.style.display = name.includes(keyword) ? "block" : "none";
+        });
+    }
+</script>
+
+</body>
+</html>
