@@ -45,8 +45,37 @@
         }
 
         .hero {
-            padding: 90px 8%;
+            padding: 72px 8%;
             background: #f8e7d8;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            align-items: center;
+            gap: 48px;
+            min-height: 470px;
+        }
+
+        .hero-text {
+            max-width: 620px;
+        }
+
+        .hero-gallery {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            grid-template-rows: 170px 170px;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .hero-gallery img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 22px;
+            box-shadow: 0 10px 28px rgba(48, 37, 31, 0.14);
+        }
+
+        .hero-gallery img:first-child {
+            grid-row: 1 / 3;
         }
 
         .hero h1 {
@@ -241,6 +270,33 @@
             color: #5f554f;
         }
 
+        .recipe-meta {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 18px 0 22px;
+        }
+
+        .meta-item {
+            padding: 13px 10px;
+            text-align: center;
+            background: #fff4ed;
+            border: 1px solid #f2dfd2;
+            border-radius: 12px;
+        }
+
+        .meta-item span {
+            display: block;
+            color: #8a776b;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .meta-item strong {
+            color: #d94b35;
+            font-size: 15px;
+        }
+
         .modal li {
             margin: 9px 0 9px 20px;
             line-height: 1.5;
@@ -249,6 +305,17 @@
         @media (max-width: 800px) {
             .food-grid {
                 grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                padding-top: 55px;
+                padding-bottom: 55px;
+            }
+
+            .hero-gallery {
+                grid-template-rows: 150px 150px;
             }
 
             .hero h1 {
@@ -274,6 +341,23 @@
                 font-size: 30px;
             }
 
+            .hero-gallery {
+                grid-template-rows: 120px 120px;
+                gap: 9px;
+            }
+
+            .recipe-meta {
+                gap: 6px;
+            }
+
+            .meta-item {
+                padding: 10px 5px;
+            }
+
+            .meta-item strong {
+                font-size: 13px;
+            }
+
             .container {
                 padding: 40px 6%;
             }
@@ -294,16 +378,24 @@
 </header>
 
 <section class="hero" id="home">
-    <h1>한국의 맛을<br>집에서 즐겨보세요!</h1>
+    <div class="hero-text">
+        <h1>한국의 맛을<br>집에서 즐겨보세요!</h1>
 
-    <p>
-        다양한 한국 음식의 레시피를 만나보세요.<br>
-        원하는 음식을 선택하면 필요한 재료와 만드는 방법을 확인할 수 있습니다.
-    </p>
+        <p>
+            다양한 한국 음식의 레시피를 만나보세요.<br>
+            원하는 음식을 선택하면 필요한 재료와 만드는 방법을 확인할 수 있습니다.
+        </p>
 
-    <button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
-        음식 보러 가기
-    </button>
+        <button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+            음식 보러 가기
+        </button>
+    </div>
+
+    <div class="hero-gallery" aria-label="한국 음식 대표 이미지">
+        <img src="https://itm-connect-live-v3.fsn1.your-objectstorage.com/645/Course/645-I-3820%7C1_original.png" alt="비빔밥">
+        <img src="https://www.unileverfoodsolutionsarabia.com/ar/chef-inspiration/world-cuisine/korean/seouls-gwangjang-market/jcr%3Acontent/parsys/content/columncontrol_copy/columnctrl_parsys_1/textimage/image.transform/jpeg-optimized/image.1571732643483.jpg" alt="떡볶이">
+        <img src="https://veeba.in/cdn/shop/articles/Kimbap.jpg?v=1759130906" alt="김밥">
+    </div>
 </section>
 
 <main class="container" id="menu">
@@ -335,7 +427,7 @@
         <div class="food-card" data-category="rice" data-name="비빔밥" onclick="openRecipe(0)">
             <div class="food-image">
                 <img
-                    src="https://images.unsplash.com/photo-1590301157890-4810ed352733?w=800"
+                    src="https://itm-connect-live-v3.fsn1.your-objectstorage.com/645/Course/645-I-3820%7C1_original.png"
                     alt="비빔밥"
                 >
             </div>
@@ -349,7 +441,7 @@
         <div class="food-card" data-category="snack" data-name="떡볶이" onclick="openRecipe(1)">
             <div class="food-image">
                 <img
-                    src="https://images.unsplash.com/photo-1635363638580-c2809d049eee?w=800"
+                    src="https://www.unileverfoodsolutionsarabia.com/ar/chef-inspiration/world-cuisine/korean/seouls-gwangjang-market/jcr%3Acontent/parsys/content/columncontrol_copy/columnctrl_parsys_1/textimage/image.transform/jpeg-optimized/image.1571732643483.jpg"
                     alt="떡볶이"
                 >
             </div>
@@ -363,7 +455,7 @@
         <div class="food-card" data-category="rice" data-name="불고기" onclick="openRecipe(2)">
             <div class="food-image">
                 <img
-                    src="https://images.unsplash.com/photo-1544025162-d76694265947?w=800"
+                    src="https://static.wixstatic.com/media/612474_a2442e55c5fa4c7eafa3b3961a750a33~mv2.png/v1/fill/w_980%2Ch_653%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/612474_a2442e55c5fa4c7eafa3b3961a750a33~mv2.png"
                     alt="불고기"
                 >
             </div>
@@ -377,7 +469,7 @@
         <div class="food-card" data-category="noodle" data-name="잡채" onclick="openRecipe(3)">
             <div class="food-image">
                 <img
-                    src="https://images.unsplash.com/photo-1555126634-323283e090fa?w=800"
+                    src="https://nutriscan.app/calories-nutrition/images/japchae-8cc7d.webp"
                     alt="잡채"
                 >
             </div>
@@ -391,7 +483,7 @@
         <div class="food-card" data-category="rice" data-name="김밥" onclick="openRecipe(4)">
             <div class="food-image">
                 <img
-                    src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800"
+                    src="https://veeba.in/cdn/shop/articles/Kimbap.jpg?v=1759130906"
                     alt="김밥"
                 >
             </div>
@@ -405,7 +497,7 @@
         <div class="food-card" data-category="soup" data-name="김치찌개" onclick="openRecipe(5)">
             <div class="food-image">
                 <img
-                    src="https://images.unsplash.com/photo-1547592180-85f173990554?w=800"
+                    src="https://bigasiasupermarket.com.au/cdn/shop/articles/20260601132300-kimchi-20pork-20tofu-20stew-20-kimchi-20jjigae.png?v=1780320905"
                     alt="김치찌개"
                 >
             </div>
@@ -440,6 +532,21 @@
         <h2 id="recipeTitle"></h2>
         <p id="recipeDescription"></p>
 
+        <div class="recipe-meta">
+            <div class="meta-item">
+                <span>⏱ 조리 시간</span>
+                <strong id="recipeTime"></strong>
+            </div>
+            <div class="meta-item">
+                <span>🍽 인분</span>
+                <strong id="recipeServings"></strong>
+            </div>
+            <div class="meta-item">
+                <span>⭐ 난이도</span>
+                <strong id="recipeDifficulty"></strong>
+            </div>
+        </div>
+
         <h3>🥕 재료</h3>
         <ul id="ingredientList"></ul>
 
@@ -453,6 +560,9 @@
         {
             name: "비빔밥",
             description: "다양한 채소와 고추장을 넣어 비벼 먹는 한국의 대표 음식입니다.",
+            time: "20분",
+            servings: "1인분",
+            difficulty: "쉬움",
             ingredients: [
                 "밥 1공기",
                 "당근 1/2개",
@@ -473,6 +583,9 @@
         {
             name: "떡볶이",
             description: "매콤달콤한 양념으로 만든 한국의 인기 길거리 음식입니다.",
+            time: "25분",
+            servings: "2인분",
+            difficulty: "쉬움",
             ingredients: [
                 "떡볶이 떡 300g",
                 "어묵 2장",
@@ -493,6 +606,9 @@
         {
             name: "불고기",
             description: "달콤하고 짭짤한 간장 양념에 재워 만든 소고기 요리입니다.",
+            time: "35분",
+            servings: "2인분",
+            difficulty: "보통",
             ingredients: [
                 "소고기 300g",
                 "양파 1/2개",
@@ -513,6 +629,9 @@
         {
             name: "잡채",
             description: "당면과 여러 가지 채소를 함께 볶아 만든 음식입니다.",
+            time: "40분",
+            servings: "2인분",
+            difficulty: "보통",
             ingredients: [
                 "당면 150g",
                 "시금치 한 줌",
@@ -533,6 +652,9 @@
         {
             name: "김밥",
             description: "김 위에 밥과 여러 가지 재료를 올려 말아 만든 음식입니다.",
+            time: "30분",
+            servings: "2인분",
+            difficulty: "보통",
             ingredients: [
                 "김밥용 김 2장",
                 "밥 2공기",
@@ -553,6 +675,9 @@
         {
             name: "김치찌개",
             description: "잘 익은 김치와 두부, 돼지고기를 넣어 끓인 찌개입니다.",
+            time: "35분",
+            servings: "2인분",
+            difficulty: "쉬움",
             ingredients: [
                 "김치 200g",
                 "돼지고기 150g",
@@ -577,6 +702,9 @@
 
         document.getElementById("recipeTitle").textContent = recipe.name;
         document.getElementById("recipeDescription").textContent = recipe.description;
+        document.getElementById("recipeTime").textContent = recipe.time;
+        document.getElementById("recipeServings").textContent = recipe.servings;
+        document.getElementById("recipeDifficulty").textContent = recipe.difficulty;
 
         const ingredientList = document.getElementById("ingredientList");
         ingredientList.innerHTML = "";
